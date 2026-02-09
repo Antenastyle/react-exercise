@@ -6,6 +6,9 @@ function App() {
   const [b, setB] = useState(0);
   const [operation, setOperation] = useState(null);
 
+  const getButtonClass = (op) =>
+    operation === op ? "btn btn-primary me-2" : "btn btn-secondary me-2";
+
   return (
     <div className="container mt-5">
       <h1 className="mb-4">Calculator</h1>
@@ -33,10 +36,10 @@ function App() {
       </div>
 
       <div className="mb-3 d-flex justify-content-center">
-        <button className="btn btn-secondary me-2" onClick={() => setOperation("+")}>+</button>
-        <button className="btn btn-secondary me-2" onClick={() => setOperation("-")}>−</button>
-        <button className="btn btn-secondary me-2" onClick={() => setOperation("×")}>×</button>
-        <button className="btn btn-secondary" onClick={() => setOperation("÷")}>÷</button>
+        <button className={getButtonClass("+")} onClick={() => setOperation("+")}>+</button>
+        <button className={getButtonClass("-")} onClick={() => setOperation("-")}>−</button>
+        <button className={getButtonClass("×")} onClick={() => setOperation("×")}>×</button>
+        <button className={getButtonClass("÷")} onClick={() => setOperation("÷")}>÷</button>
       </div>
 
       {operation && <Result a={a} b={b} operation={operation} />}
