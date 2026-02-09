@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Result from "./components/Result.jsx";
 
 function App() {
   const [a, setA] = useState(0);
@@ -30,13 +31,15 @@ function App() {
           />
         </div>
       </div>
-      
+
       <div className="mb-3 d-flex justify-content-center">
         <button className="btn btn-secondary me-2" onClick={() => setOperation("+")}>+</button>
         <button className="btn btn-secondary me-2" onClick={() => setOperation("-")}>−</button>
         <button className="btn btn-secondary me-2" onClick={() => setOperation("×")}>×</button>
         <button className="btn btn-secondary" onClick={() => setOperation("÷")}>÷</button>
       </div>
+
+      {operation && <Result a={a} b={b} operation={operation} />}
 
     </div>
   );
