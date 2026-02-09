@@ -3,6 +3,7 @@ import { useState } from "react";
 function App() {
   const [a, setA] = useState(0);
   const [b, setB] = useState(0);
+  const [operation, setOperation] = useState(null);
 
   return (
     <div className="container mt-5">
@@ -29,6 +30,14 @@ function App() {
           />
         </div>
       </div>
+      
+      <div className="mb-3 d-flex justify-content-center">
+        <button className="btn btn-secondary me-2" onClick={() => setOperation("+")}>+</button>
+        <button className="btn btn-secondary me-2" onClick={() => setOperation("-")}>−</button>
+        <button className="btn btn-secondary me-2" onClick={() => setOperation("×")}>×</button>
+        <button className="btn btn-secondary" onClick={() => setOperation("÷")}>÷</button>
+      </div>
+
     </div>
   );
 }
